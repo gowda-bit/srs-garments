@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - SRS Garments{% endblock %}
+{% block content %}
+<div class="card detail">
+  {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" />{% endif %}
+  <h2>{{ product.name }}</h2>
+  <p>{{ product.description }}</p>
+  <p class="price">₹{{ product.price }}</p>
+
+  <form method="post" action="{% url 'cart_add' product.id %}" class="row">
+    {% csrf_token %}
+    <input type="number" name="qty" value="1" min="1" class="qty" />
+    <button type="submit" class="btn">Add to Cart</button>
+  </form>
+</div>
+{% endblock %}

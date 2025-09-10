@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Checkout - SRS Garments{% endblock %}
+{% block content %}
+<h2>Checkout</h2>
+<p>Tap the button below to place your order. (No payment gateway added.)</p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn" type="submit">Place Order</button>
+</form>
+{% endblock %}

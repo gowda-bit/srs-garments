@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}SRS Garments - Home{% endblock %}
+{% block content %}
+<h2>Products</h2>
+<div class="grid">
+  {% for p in products %}
+  <a class="card" href="{% url 'product_detail' p.id %}">
+    {% if p.image %}
+      <img src="{{ p.image.url }}" alt="{{ p.name }}" />
+    {% endif %}
+    <h3>{{ p.name }}</h3>
+    <p class="price">₹{{ p.price }}</p>
+  </a>
+  {% empty %}
+  <p>No products yet. Add some in <a href="/admin/">Admin</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}
